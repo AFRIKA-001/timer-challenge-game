@@ -1,4 +1,5 @@
 import {useImperativeHandle ,useRef} from 'react';
+import {createPortal}from 'react-dom';
 
 
 export default function ResultModal({ result, timelimit ,ref , timeRemaining,onReset}) {
@@ -16,7 +17,7 @@ export default function ResultModal({ result, timelimit ,ref , timeRemaining,onR
         };
     } );
         
-    return (
+    return  createPortal(
         <dialog className="result-modal" ref ={dialog}>
           {userLost && <h1>You lost😢!</h1>}
           {!userLost &&  <h1>You won🎉!</h1>}
@@ -31,6 +32,7 @@ export default function ResultModal({ result, timelimit ,ref , timeRemaining,onR
             <form method="dialog" onSubmit={onReset}>
                 <button>Close</button>
             </form>
-        </dialog>
-    )
+        </dialog>,
+        document.getElementById('modal')
+    );
 }
